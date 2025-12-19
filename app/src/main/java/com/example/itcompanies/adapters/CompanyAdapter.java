@@ -1,104 +1,100 @@
 package com.example.itcompanies.adapters;
 
 import android.content.Context;
-import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.ArrayAdapter;
-import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.TextView;
-import android.widget.Toast;
 
-import com.bumptech.glide.Glide; // <<<<<< IMPORTANT
-import com.example.itcompanies.AddUpdateCompanyActivity;
-import com.example.itcompanies.DatabaseHelper;
-import com.example.itcompanies.DetailActivity;
+import androidx.annotation.NonNull;
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.bumptech.glide.Glide;
 import com.example.itcompanies.R;
 import com.example.itcompanies.models.Company;
 
+import java.util.ArrayList;
 import java.util.List;
 
-public class CompanyAdapter extends ArrayAdapter<Company> {
+public class CompanyAdapter extends RecyclerView.Adapter<CompanyAdapter.CompanyViewHolder> {
+
+    private List<Company> companies;           // liste affichée
+    private List<Company> originalCompanies;   // liste source
 
     private Context context;
-    private List<Company> companies;
-    private DatabaseHelper dbHelper;
+    private OnItemClickListener listener;
 
-    public CompanyAdapter(Context context, List<Company> companies, DatabaseHelper dbHelper) {
-        super(context, 0, companies);
+    public interface OnItemClickListener {
+        void onItemClick(Company company);
+    }
+
+    public CompanyAdapter(List<Company> companies, Context context, OnItemClickListener listener) {
+        this.companies = new ArrayList<>(companies);          // COPIE
+        this.originalCompanies = new ArrayList<>(companies); // COPIE
         this.context = context;
-        this.companies = companies;
-        this.dbHelper = dbHelper;
+        this.listener = listener;
+    }
+
+    @NonNull
+    @Override
+    public CompanyViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        View view = LayoutInflater.from(context).inflate(R.layout.item_company, parent, false);
+        return new CompanyViewHolder(view);
     }
 
     @Override
-    public View getView(int position, View convertView, ViewGroup parent) {
-        if (convertView == null) {
-            convertView = LayoutInflater.from(context)
-                    .inflate(R.layout.item_company, parent, false);
-        }
+    public void onBindViewHolder(@NonNull CompanyViewHolder holder, int position) {
+        Company company = companies.get(position);
 
-        TextView name = convertView.findViewById(R.id.txtName);
-       // TextView services = convertView.findViewById(R.id.txtServices);
-        TextView phone = convertView.findViewById(R.id.txtPhone);
-        TextView email = convertView.findViewById(R.id.txtEmail);
-        TextView location = convertView.findViewById(R.id.txtLocation);
-        ImageView logo = convertView.findViewById(R.id.imgLogoCompany);
-        ImageButton btnDelete = convertView.findViewById(R.id.btnDelete);
-        ImageButton btnUpdate = convertView.findViewById(R.id.btnUpdate);
+        holder.txtName.setText(company.getName());
+        holder.txtEmail.setText(company.getEmail());
+        holder.txtPhone.setText(company.getPhone());
+        holder.txtLocation.setText(company.getLocation());
 
-        Company c = companies.get(position);
-
-        name.setText(c.getName());
-        //services.setText(c.getServices());
-        phone.setText(c.getPhone());
-        email.setText(c.getEmail());
-        location.setText(c.getLocation());
-
-        // ===============================
-        // 🔵 AFFICHAGE DU LOGO AVEC GLIDE
-        // ===============================
-        if (c.getLogo() != null && !c.getLogo().isEmpty()) {
+        // Charger logo si disponible
+        if (company.getLogo() != null && !company.getLogo().isEmpty()) {
             Glide.with(context)
-                    .load(c.getLogo())
+                    .load(company.getLogo())
                     .placeholder(R.drawable.placeholder)
-                    .into(logo);
+                    .into(holder.imgLogo);
         } else {
-            logo.setImageResource(R.drawable.placeholder);
+            holder.imgLogo.setImageResource(R.drawable.placeholder);
         }
 
-        btnDelete.setOnClickListener(v -> {
-            dbHelper.deleteCompany(c.getId());
-            companies.remove(position);
-            notifyDataSetChanged();
-            Toast.makeText(context, "Company deleted", Toast.LENGTH_SHORT).show();
-        });
+        holder.itemView.setOnClickListener(v -> listener.onItemClick(company));
+    }
 
-        btnUpdate.setOnClickListener(v -> {
-            Intent i = new Intent(context, AddUpdateCompanyActivity.class);
-            i.putExtra("id", c.getId());
-            i.putExtra("name", c.getName());
-            i.putExtra("services", c.getServices());
-            i.putExtra("phone", c.getPhone());
-            i.putExtra("website", c.getWebsite());
-            i.putExtra("email", c.getEmail());
-            i.putExtra("location", c.getLocation());
-            i.putExtra("logo", c.getLogo());
-            context.startActivity(i);
-        });
+    @Override
+    public int getItemCount() {
+        return companies.size();
+    }
 
+    static class CompanyViewHolder extends RecyclerView.ViewHolder {
+        ImageView imgLogo;
+        TextView txtName, txtEmail, txtPhone, txtLocation;
 
-        // 🔹 CLIC SUR LA LIGNE => DETAIL
-        convertView.setOnClickListener(v -> {
-            Intent intent = new Intent(context, DetailActivity.class);
-            intent.putExtra("company_id", c.getId());
-            context.startActivity(intent);
-        });
+        public CompanyViewHolder(@NonNull View itemView) {
+            super(itemView);
+            imgLogo = itemView.findViewById(R.id.imgLogoCompany);
+            txtName = itemView.findViewById(R.id.txtCompanyName);
+            txtEmail = itemView.findViewById(R.id.txtEmail);
+            txtPhone = itemView.findViewById(R.id.txtPhone);
+            txtLocation = itemView.findViewById(R.id.txtCompanyLocation);
+        }
+    }
 
+    // 🔍 Met à jour la liste affichée
+    public void updateList(List<Company> newList) {
+        companies.clear();
+        companies.addAll(newList);
+        notifyDataSetChanged();
+    }
 
-
-        return convertView;
+    // 🔄 Réinitialise la liste complète
+    public void resetList() {
+        companies.clear();
+        companies.addAll(originalCompanies);
+        notifyDataSetChanged();
     }
 }

@@ -5,8 +5,7 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.WRITE_CALENDAR" />
     <uses-permission android:name="android.permission.READ_CALENDAR" />
-    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES"/>
-
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
 
     <application
         android:allowBackup="true"
@@ -18,16 +17,58 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.ITCompanies">
         <activity
-            android:name=".AddUpdateCompanyActivity"
+            android:name=".ui.CandidatureActivity"
             android:exported="false" />
         <activity
-            android:name=".RegisterActivity"
+            android:name=".ui.ApplyOfferActivity"
             android:exported="false" />
         <activity
-            android:name=".CalendarActivity"
+            android:name=".ui.OfferDetailActivity"
             android:exported="false" />
         <activity
-            android:name=".LoginActivity"
+            android:name=".ui.FavoritesActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.AllOffersActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.UserProfileActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.UserDashboardActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.ManageOffersActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.PublishOfferActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.AdminCompaniesActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.CompanyDashboardActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.EventsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.GuestActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.AdminActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.AddUpdateCompanyActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.RegisterActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.CalendarActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.LoginActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -36,10 +77,10 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".DetailActivity"
+            android:name=".ui.DetailActivity"
             android:exported="false" />
         <activity
-            android:name=".CompaniesActivity"
+            android:name=".ui.CompaniesListActivity"
             android:exported="false" />
     </application>
 

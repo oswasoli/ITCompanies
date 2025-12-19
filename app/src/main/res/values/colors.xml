@@ -24,4 +24,21 @@
     <color name="text_primary">#212121</color>
     <color name="text_secondary">#757575</color>
 
+    <color name="green">#4CAF50</color>
+    <color name="orange">#FF9800</color>
+    <color name="red">#F44336</color>
+    <color name="blue">#2196F3</color>
+
+
+    <color name="primary_text">#212121</color>
+    <color name="secondary_text">#757575</color>
+
+    <color name="gray_400">#BDBDBD</color>
+
+
+    <!-- Nouvelles couleurs demandées -->
+    <color name="input_border">#E0E0E0</color>
+    <color name="hint_color">#9E9E9E</color>
+    <color name="error_color">#F44336</color>
+
 </resources>

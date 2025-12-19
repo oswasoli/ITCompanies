@@ -10,12 +10,15 @@ public class Company {
     private String email;
     private String location;
 
+    private int ownerId;  // id de l'utilisateur qui possède la fiche
+    private String status;
+
 
     public Company() {
     }
 
     public Company(String name, String logo, String services, String phone,
-                   String website, String email, String location) {
+                   String website, String email, String location, int ownerId, String status) {
         this.name = name;
         this.logo = logo;
         this.services = services;
@@ -23,7 +26,10 @@ public class Company {
         this.website = website;
         this.email = email;
         this.location = location;
+        this.ownerId = ownerId;
+        this.status = status;
     }
+
 
     public Company(int id, String name, String logo, String services, String phone,
                    String website, String email, String location) {
@@ -100,5 +106,12 @@ public class Company {
     public void setLocation(String location) {
         this.location = location;
     }
+
+    public int getOwnerId() { return ownerId; }
+    public void setOwnerId(int ownerId) { this.ownerId = ownerId; }
+
+    public String getStatus() { return status; }
+    public void setStatus(String status) { this.status = status; }
+
 
 }

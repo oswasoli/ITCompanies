@@ -12,30 +12,58 @@
         android:orientation="vertical"
         android:padding="16dp">
 
-        <!-- Header avec logo de l'app et titre -->
-        <LinearLayout
+        <!-- AppBar avec titre -->
+        <com.google.android.material.appbar.AppBarLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center_vertical"
-            android:layout_marginBottom="20dp"
-            android:paddingVertical="8dp">
+            android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar">
 
-            <ImageView
-                android:layout_width="32dp"
-                android:layout_height="32dp"
-                android:src="@drawable/logo"
-                android:layout_marginEnd="12dp"
-                android:scaleType="fitCenter" />
+            <com.google.android.material.appbar.CollapsingToolbarLayout
+                android:layout_width="match_parent"
+                android:layout_height="120dp"
+                app:contentScrim="?attr/colorPrimary"
+                app:expandedTitleMarginStart="16dp"
+                app:expandedTitleMarginBottom="16dp"
+                app:layout_scrollFlags="scroll|exitUntilCollapsed|snap"
+                app:titleEnabled="false">
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Company Details"
-                android:textColor="#1A237E"
-                android:textSize="22sp"
-                android:textStyle="bold" />
-        </LinearLayout>
+                <!-- Image de fond -->
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:alpha="0.9"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/bg_gradient" />
+
+                <!-- Contenu du header -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:padding="8dp">
+
+                    <!-- Logo de l'application -->
+                    <ImageView
+                        android:layout_width="60dp"
+                        android:layout_height="60dp"
+                        android:layout_marginBottom="8dp"
+                        android:src="@drawable/logo" />
+
+                    <!-- Email de l'utilisateur -->
+                    <TextView
+                        android:id="@+id/txtUserEmail"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="JeanDupont@gmail.com"
+                        android:textColor="#3F51B5"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+                </LinearLayout>
+
+            </com.google.android.material.appbar.CollapsingToolbarLayout>
+        </com.google.android.material.appbar.AppBarLayout>
 
         <!-- Carte principale de l'entreprise -->
         <androidx.cardview.widget.CardView
@@ -285,17 +313,7 @@
                     android:gravity="center"
                     android:layout_marginTop="16dp">
 
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/calendar"
-                        style="@style/Widget.Material3.Button.OutlinedButton"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Add to Calendar"
-                        app:icon="@drawable/ic_calendar"
-                        app:iconTint="#2196F3"
-                        app:strokeColor="#2196F3"
-                        app:strokeWidth="1dp"
-                        android:textColor="#2196F3" />
+
                 </LinearLayout>
             </LinearLayout>
         </androidx.cardview.widget.CardView>
